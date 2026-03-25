@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Database connection settings -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/hibernate_6_pm</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">ashwin1234</property>
+
+        <!-- JDBC and connection pool settings -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL5InnoDBDialect</property>
+
+        <!-- Enable Hibernate's automatic session context management -->
+        <property name="hibernate.current_session_context_class">thread</property>
+
+        <!-- Echo all executed SQL to stdout -->
+        <property name="hibernate.show_sql">true</property>
+
+        <!-- Drop and re-create the database schema on startup -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!--<mapping resource="student.hbm.xml"></mapping>
+
+        <mapping resource="single_table.hbm.xml"></mapping>
+
+        <mapping resource="user_profile.hbm.xml"></mapping>-->
+
+        <!--<mapping class="org.example.modal_with_annotations.relations.one_to_one.Address"></mapping>
+        <mapping class="org.example.modal_with_annotations.relations.one_to_one.Person"></mapping>-->
+
+        <!--<mapping class="org.example.relations.onetoone.Address"></mapping>
+        <mapping class="org.example.relations.onetoone.Users"></mapping>-->
+
+        <!--<mapping resource="address_one_to_one.hbm.xml"></mapping>
+
+        <mapping resource="user_one_to_one.hbm.xml"></mapping>-->
+        <mapping class="org.example.collections.map_example.Employee"></mapping>
+
+    </session-factory>
+</hibernate-configuration>

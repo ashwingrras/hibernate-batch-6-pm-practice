@@ -1,0 +1,11 @@
+<hibernate-mapping>
+    <class name="org.example.relations_xml.one_to_one.Address" table="address">
+        <id name="id" column="id">
+            <generator class="native"/>
+        </id>
+        <property name="houseNo" column="house_no"/>
+        <property name="street" column="street"/>
+        <property name="city" column="city"/>
+        <one-to-one name="user" class="org.example.relations_xml.one_to_one.User" property-ref="address"/>
+    </class>
+</hibernate-mapping>

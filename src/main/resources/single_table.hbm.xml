@@ -1,0 +1,16 @@
+<hibernate-mapping>
+    <class name="org.example.modal_without_annotations.inheritance.single_table.Person" table="person">
+        <id name="id" column="id">
+            <generator class="native"/>
+        </id>
+        <discriminator column="person_type" type="string">
+        </discriminator>
+        <property name="name" column="name"/>
+        <subclass name="org.example.modal_without_annotations.inheritance.single_table.Employee" discriminator-value="EMP">
+            <property name="department" column="department"/>
+        </subclass>
+        <subclass name="org.example.modal_without_annotations.inheritance.single_table.Customer" discriminator-value="CUST">
+            <property name="loyaltyLevel" column="loyaltyLevel"/>
+        </subclass>
+    </class>
+</hibernate-mapping>

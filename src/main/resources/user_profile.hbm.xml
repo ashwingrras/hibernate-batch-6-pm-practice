@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+
+    <class name="org.example.modal_without_annotations.collections.User" table="users">
+        <id name="id" column="user_id">
+            <generator class="increment"/>
+        </id>
+
+        <many-to-one name="profile" class="org.example.modal_without_annotations.collections.Profile" column="profile_id" />
+    </class>
+
+    <class name="org.example.modal_without_annotations.collections.Profile" table="profiles">
+        <id name="id" column="profile_id">
+            <generator class="increment"/>
+        </id>
+
+        <one-to-one name="user" class="org.example.modal_without_annotations.collections.User"/>
+    </class>
+
+</hibernate-mapping>
+
